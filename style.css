@@ -10,6 +10,7 @@ body {
     display: flex;
     flex-direction: column;
     gap: 20px;
+    background-color: pink;
 }
 
 .screen {
@@ -19,14 +20,15 @@ body {
     display: flex;
     flex-direction: column;
     align-items: end;
+    background-color: lightseagreen;
 }
 
 #input {
-    font-size: 70%
+    font-size: 80%
 }
 
 #answer {
-    font-size: 150%
+    font-size: 180%
 }
 
 .buttons {
@@ -37,6 +39,7 @@ body {
     display: flex;
     flex-direction: column;
     gap: 30px;
+    background-color: rgb(152, 76, 101);
 }
 
 .actionButtons {
@@ -54,6 +57,28 @@ body {
     text-align: center;
 }
 
+#clearButton {
+    background-color: black;
+    color: white;
+}
+
+#deleteButton {
+    background-color: red;
+    color: white;
+}
+
+#clearButton:hover{
+    background-color: white;
+    color: black;
+    cursor: pointer;
+}
+
+#deleteButton:hover{
+    background-color: white;
+    color: red;
+    cursor: pointer;
+}
+
 .buttonPanel {
     display: flex;
     flex-wrap: wrap;
@@ -63,6 +88,7 @@ body {
 
 .button {
     border: solid black;
+    background-color: pink;
     box-sizing: border-box;
     border-radius: 5px;
     padding: 5px;
@@ -72,4 +98,21 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
+}
+
+#operatorButton {
+    background-color: palevioletred;
+    color: white;
+}
+
+.button:hover {
+    background-color: white;
+    color: pink;
+    cursor: pointer;
+}
+
+#operatorButton:hover {
+    background-color: white;
+    color: palevioletred;
+    cursor: pointer
 }
