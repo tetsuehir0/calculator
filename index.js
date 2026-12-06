@@ -3,6 +3,7 @@ let answerDisplay = document.querySelector("#answer");
 
 let currentNum = '';
 let previousNum = '';
+let answer = false;
 
 let currentOperation = '';
 let equalButton = document.querySelector("#equalButton");
@@ -36,16 +37,22 @@ document.querySelectorAll(".button").forEach((button) => {
 
 document.querySelectorAll("#operatorButton").forEach((button) => {
     button.addEventListener("click", () => {
-        inputDisplay.append(button.textContent)
         currentOperation = button.textContent;
-        previousNum = currentNum;
+        inputDisplay.append(button.textContent);
+        if (answer) {
+            inputDisplay.textContent = `${currentNum}${button.textContent}`;
+            previousNum = answer;
+        } else {
+            previousNum = currentNum;
+        }
     });
 });
 
 equalButton.addEventListener("click", () => {
-    let answer = operate(currentOperation, previousNum, currentNum);
+    answer = operate(currentOperation, previousNum, currentNum);
     answerDisplay.textContent = answer;
     currentNum = answer;
+    previousNum = '';
 });
 
 deleteButton.addEventListener("click", () => {
