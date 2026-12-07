@@ -4,6 +4,7 @@ let answerDisplay = document.querySelector("#answer");
 let currentNum = '';
 let previousNum = '';
 let answer = false;
+let condition = true;
 
 let currentOperation = '';
 let equalButton = document.querySelector("#equalButton");
@@ -24,14 +25,24 @@ function operate(operator, a, b) {
         case "×":
             return multiply(a, b);
         case "÷":
+            if (b == 0) {
+                condition = "MATH ERROR";
+                return condition;
+            };
             return divide(a, b);
     };
 };
 
 document.querySelectorAll(".button").forEach((button) => {
     button.addEventListener("click", () => {
-        inputDisplay.append(button.textContent.trim());
-        currentNum = Number(button.textContent);
+        if (condition == "MATH ERROR") {
+            inputDisplay.textContent = '';
+            answerDisplay.textContent = 'PLEASE CLEAR';
+            return;      
+        } else {
+            inputDisplay.append(button.textContent.trim());
+            currentNum = Number(button.textContent);
+        };
     });
 });
 
@@ -39,7 +50,11 @@ document.querySelectorAll("#operatorButton").forEach((button) => {
     button.addEventListener("click", () => {
         currentOperation = button.textContent;
         inputDisplay.append(button.textContent);
-        if (answer) {
+        if (condition == "MATH ERROR") {
+            inputDisplay.textContent = '';
+            answerDisplay.textContent = 'PLEASE CLEAR';
+            return;
+        } else if (answer) {
             inputDisplay.textContent = `${currentNum}${button.textContent}`;
             previousNum = answer;
         } else {
@@ -53,6 +68,10 @@ equalButton.addEventListener("click", () => {
     answerDisplay.textContent = answer;
     currentNum = answer;
     previousNum = '';
+
+    if (condition == "MATH ERROR") {
+        currentNum = '';
+    };
 });
 
 deleteButton.addEventListener("click", () => {
@@ -60,8 +79,10 @@ deleteButton.addEventListener("click", () => {
 })
 
 clearButton.addEventListener("click", () => {
+    condition = true;
     inputDisplay.textContent = '';
     answerDisplay.textContent = '';
+    answer = '';
     currentNum = '';
     previousNum = '';
 })
