@@ -11,10 +11,10 @@ let equalButton = document.querySelector("#equalButton");
 let clearButton = document.querySelector("#clearButton");
 let deleteButton = document.querySelector("#deleteButton");
 
-function addition(a, b) { return a + b };
-function subtract(a, b) { return a - b };
-function multiply(a, b) { return a*b };
-function divide(a,b) {return a/b};
+function addition(a, b) { return Math.round(a + b)};
+function subtract(a, b) { return Math.round(a - b)};
+function multiply(a, b) { return Math.round(a*b)};
+function divide(a,b) {return Math.round(a/b)};
 
 function operate(operator, a, b) {
     switch (operator) {
@@ -39,9 +39,13 @@ document.querySelectorAll(".button").forEach((button) => {
             inputDisplay.textContent = '';
             answerDisplay.textContent = 'PLEASE CLEAR';
             return;      
+        } else if (answer && currentOperation == '') {
+            inputDisplay.textContent = '';
+            inputDisplay.append(button.textContent.trim());
+            previousNum = parseFloat(button.textContent);
         } else {
             inputDisplay.append(button.textContent.trim());
-            currentNum = Number(button.textContent);
+            currentNum = parseFloat(button.textContent);
         };
     });
 });
@@ -64,10 +68,17 @@ document.querySelectorAll("#operatorButton").forEach((button) => {
 });
 
 equalButton.addEventListener("click", () => {
-    answer = operate(currentOperation, previousNum, currentNum);
-    answerDisplay.textContent = answer;
+    if (currentNum == '' || previousNum == '' || currentOperation == '') {
+        answer = "PLEASE ENTER TWO NUMBERS AND AN OPERATION"
+        condition = "MATH ERROR";
+    } else {
+        answer = operate(currentOperation, previousNum, currentNum)
+    };
+    
     currentNum = answer;
+    answerDisplay.textContent = answer;
     previousNum = '';
+    currentOperation = '';
 
     if (condition == "MATH ERROR") {
         currentNum = '';
