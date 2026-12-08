@@ -69,6 +69,7 @@ document.querySelectorAll("#operatorButton").forEach((button) => {
         if (currentOperation == '') {
             currentOperation = button.textContent;
             previousNum = currentNum;
+            currentNum = '';
             inputDisplay.append(currentOperation);
             if (answer) {
                 inputDisplay.textContent = `${answer}${button.textContent}`;
@@ -83,11 +84,11 @@ document.querySelectorAll("#operatorButton").forEach((button) => {
 });
 
 equalButton.addEventListener("click", () => {
+    currentNum = parseFloat(inputDisplay.textContent.slice(-count));
     if (currentNum == '' || previousNum == '' || currentOperation == '') {
-        answer = "PLEASE ENTER TWO NUMBERS AND AN OPERATION"
+        answer = "ENTER TWO NUMBERS AND AN OPERATION"
         condition = "MATH ERROR";
     } else {
-        currentNum = parseFloat(inputDisplay.textContent.slice(-count));
         answer = operate(currentOperation, previousNum, currentNum);
     };
 
