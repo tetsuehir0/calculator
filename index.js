@@ -52,18 +52,24 @@ document.querySelectorAll(".button").forEach((button) => {
 
 document.querySelectorAll("#operatorButton").forEach((button) => {
     button.addEventListener("click", () => {
-        currentOperation = button.textContent;
-        inputDisplay.append(button.textContent);
         if (condition == "MATH ERROR") {
             inputDisplay.textContent = '';
             answerDisplay.textContent = 'PLEASE CLEAR';
             return;
-        } else if (answer) {
-            inputDisplay.textContent = `${currentNum}${button.textContent}`;
-            previousNum = answer;
-        } else {
-            previousNum = currentNum;
         }
+    
+        if (currentOperation == '') {
+            currentOperation = button.textContent;
+            previousNum = currentNum;
+            inputDisplay.append(currentOperation);
+        } else if (answer) {
+            inputDisplay.textContent = `${answer}${button.textContent}`;
+            previousNum = answer;
+        } else if (currentOperation != '') {
+            currentOperation = button.textContent;
+            inputDisplay.textContent = inputDisplay.textContent.slice(0, -1);
+            inputDisplay.append(currentOperation);
+        };
     });
 });
 
@@ -74,7 +80,7 @@ equalButton.addEventListener("click", () => {
     } else {
         answer = operate(currentOperation, previousNum, currentNum)
     };
-    
+
     currentNum = answer;
     answerDisplay.textContent = answer;
     previousNum = '';
