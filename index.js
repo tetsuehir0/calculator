@@ -39,10 +39,12 @@ document.querySelectorAll(".button").forEach((button) => {
             inputDisplay.textContent = '';
             answerDisplay.textContent = 'PLEASE CLEAR';
             return;      
-        } else if (answer && currentOperation == '') {
+        } else if (answer) {
+            answer = false;
+            currentNum = '';
             inputDisplay.textContent = '';
             inputDisplay.append(button.textContent.trim());
-            previousNum = parseFloat(button.textContent);
+            currentNum = parseFloat(button.textContent);
         } else {
             inputDisplay.append(button.textContent.trim());
             currentNum = parseFloat(button.textContent);
@@ -57,14 +59,15 @@ document.querySelectorAll("#operatorButton").forEach((button) => {
             answerDisplay.textContent = 'PLEASE CLEAR';
             return;
         }
-    
+
         if (currentOperation == '') {
             currentOperation = button.textContent;
             previousNum = currentNum;
             inputDisplay.append(currentOperation);
-        } else if (answer) {
-            inputDisplay.textContent = `${answer}${button.textContent}`;
-            previousNum = answer;
+            if (answer) {
+                inputDisplay.textContent = `${answer}${button.textContent}`;
+                previousNum = answer;
+            }
         } else if (currentOperation != '') {
             currentOperation = button.textContent;
             inputDisplay.textContent = inputDisplay.textContent.slice(0, -1);
@@ -102,4 +105,5 @@ clearButton.addEventListener("click", () => {
     answer = '';
     currentNum = '';
     previousNum = '';
+    currentOperation = '';
 })
