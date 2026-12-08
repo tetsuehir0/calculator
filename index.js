@@ -1,6 +1,7 @@
 let inputDisplay = document.querySelector("#input");
 let answerDisplay = document.querySelector("#answer");
 
+let count = 0;
 let currentNum = '';
 let previousNum = '';
 let answer = false;
@@ -11,9 +12,9 @@ let equalButton = document.querySelector("#equalButton");
 let clearButton = document.querySelector("#clearButton");
 let deleteButton = document.querySelector("#deleteButton");
 
-function addition(a, b) { return Math.round(a + b)};
-function subtract(a, b) { return Math.round(a - b)};
-function multiply(a, b) { return Math.round(a*b)};
+function addition(a, b) {return a + b};
+function subtract(a, b) {return a - b};
+function multiply(a, b) {return Math.round(a*b)};
 function divide(a,b) {return Math.round(a/b)};
 
 function operate(operator, a, b) {
@@ -39,15 +40,20 @@ document.querySelectorAll(".button").forEach((button) => {
             inputDisplay.textContent = '';
             answerDisplay.textContent = 'PLEASE CLEAR';
             return;      
-        } else if (answer) {
+        };
+
+        if (answer) {
             answer = false;
             currentNum = '';
             inputDisplay.textContent = '';
-            inputDisplay.append(button.textContent.trim());
-            currentNum = parseFloat(button.textContent);
+        };
+
+        inputDisplay.append(button.textContent.trim());
+
+        if (previousNum == '') {
+            currentNum = parseFloat(inputDisplay.textContent);
         } else {
-            inputDisplay.append(button.textContent.trim());
-            currentNum = parseFloat(button.textContent);
+            ++count;
         };
     });
 });
@@ -81,7 +87,8 @@ equalButton.addEventListener("click", () => {
         answer = "PLEASE ENTER TWO NUMBERS AND AN OPERATION"
         condition = "MATH ERROR";
     } else {
-        answer = operate(currentOperation, previousNum, currentNum)
+        currentNum = parseFloat(inputDisplay.textContent.slice(-count));
+        answer = operate(currentOperation, previousNum, currentNum);
     };
 
     currentNum = answer;
