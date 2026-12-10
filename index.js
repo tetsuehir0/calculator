@@ -36,6 +36,23 @@ function operate(operator, a, b) {
     };
 };
 
+document.addEventListener('keydown', (e) => {
+    let key = e.key;
+
+    if (key === 'Enter') key = '=';
+    if (key.toLowerCase() === 'c') key = 'Escape';
+    if (key === 'x' || key === '*') key = '×';
+    if (key === '/') key = '÷';
+
+    const button = document.querySelector(`[data-key="${key}"]`);
+
+    if (!button) return;
+
+    e.preventDefault();
+
+    button.click();
+});
+
 document.querySelectorAll(".button").forEach((button) => {
     button.addEventListener("click", () => {
         if (condition == "MATH ERROR") {
