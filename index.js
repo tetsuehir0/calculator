@@ -6,11 +6,13 @@ let currentNum = '';
 let previousNum = '';
 let answer = false;
 let condition = true;
-
 let currentOperation = '';
-let equalButton = document.querySelector("#equalButton");
-let clearButton = document.querySelector("#clearButton");
-let deleteButton = document.querySelector("#deleteButton");
+let decimalCount = 0;
+
+const equalButton = document.querySelector("#equalButton");
+const clearButton = document.querySelector("#clearButton");
+const deleteButton = document.querySelector("#deleteButton");
+const decimalButton = document.querySelector("#decimal");
 
 function addition(a, b) {return a + b};
 function subtract(a, b) {return a - b};
@@ -58,8 +60,19 @@ document.querySelectorAll(".button").forEach((button) => {
     });
 });
 
+decimalButton.addEventListener("click", () => {
+    if (decimalCount == 0) {
+        ++decimalCount;
+    } else {
+        --count;
+        inputDisplay.textContent = inputDisplay.textContent.slice(0, -1);        
+    }
+});
+
 document.querySelectorAll("#operatorButton").forEach((button) => {
     button.addEventListener("click", () => {
+        decimalCount = 0;
+
         if (condition == "MATH ERROR") {
             inputDisplay.textContent = '';
             answerDisplay.textContent = 'PLEASE CLEAR';
@@ -114,4 +127,6 @@ clearButton.addEventListener("click", () => {
     currentNum = '';
     previousNum = '';
     currentOperation = '';
+    decimalCount = 0;
+    count = 0;
 })
