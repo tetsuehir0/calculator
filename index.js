@@ -16,8 +16,8 @@ const decimalButton = document.querySelector("#decimal");
 
 function addition(a, b) {return a + b};
 function subtract(a, b) {return a - b};
-function multiply(a, b) {return Math.round(a*b)};
-function divide(a,b) {return Math.round(a/b)};
+function multiply(a, b) {return (Math.round((a*b)*1000000000))/1000000000};
+function divide(a,b) {return (Math.round((a/b)*1000000000))/1000000000};
 
 function operate(operator, a, b) {
     switch (operator) {
@@ -87,6 +87,7 @@ document.querySelectorAll("#operatorButton").forEach((button) => {
             if (answer) {
                 inputDisplay.textContent = `${answer}${button.textContent}`;
                 previousNum = answer;
+                answer = false;
             }
         } else if (currentOperation != '') {
             currentOperation = button.textContent;
@@ -97,7 +98,12 @@ document.querySelectorAll("#operatorButton").forEach((button) => {
 });
 
 equalButton.addEventListener("click", () => {
-    currentNum = parseFloat(inputDisplay.textContent.slice(-count));
+    if (count == 0) {
+        currentNum = '';
+    } else {
+        currentNum = parseFloat(inputDisplay.textContent.slice(-count));
+    };
+
     if (currentNum == '' || previousNum == '' || currentOperation == '') {
         answer = "ENTER TWO NUMBERS AND AN OPERATION"
         condition = "MATH ERROR";
@@ -109,6 +115,7 @@ equalButton.addEventListener("click", () => {
     answerDisplay.textContent = answer;
     previousNum = '';
     currentOperation = '';
+    count = 0;
 
     if (condition == "MATH ERROR") {
         currentNum = '';
@@ -116,8 +123,11 @@ equalButton.addEventListener("click", () => {
 });
 
 deleteButton.addEventListener("click", () => {
-    inputDisplay.textContent = inputDisplay.textContent.slice(0, -1);
-})
+    if (answer) {
+        return;
+    } else { inputDisplay.textContent = inputDisplay.textContent.slice(0, -1);
+    };
+});
 
 clearButton.addEventListener("click", () => {
     condition = true;
