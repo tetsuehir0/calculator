@@ -4,7 +4,7 @@ let answerDisplay = document.querySelector("#answer");
 let count = 0;
 let currentNum = '';
 let previousNum = '';
-let answer = false;
+let answer = '';
 let condition = true;
 let currentOperation = '';
 let decimalCount = 0;
@@ -61,8 +61,8 @@ document.querySelectorAll(".button").forEach((button) => {
             return;      
         };
 
-        if (answer) {
-            answer = false;
+        if (answer !== '') {
+            answer = '';
             currentNum = '';
             inputDisplay.textContent = '';
         };
@@ -71,6 +71,7 @@ document.querySelectorAll(".button").forEach((button) => {
 
         if (previousNum == '') {
             currentNum = parseFloat(inputDisplay.textContent);
+            console.log(currentNum);
         } else {
             ++count;
         };
@@ -101,10 +102,10 @@ document.querySelectorAll("#operatorButton").forEach((button) => {
             previousNum = currentNum;
             currentNum = '';
             inputDisplay.append(currentOperation);
-            if (answer) {
+            if (answer !== '') {
                 inputDisplay.textContent = `${answer}${button.textContent}`;
                 previousNum = answer;
-                answer = false;
+                answer = '';
             }
         } else if (currentOperation != '') {
             currentOperation = button.textContent;
@@ -119,11 +120,18 @@ equalButton.addEventListener("click", () => {
         currentNum = '';
     } else {
         currentNum = parseFloat(inputDisplay.textContent.slice(-count));
+        console.log(currentNum);
     };
 
-    if (currentNum == '' || previousNum == '' || currentOperation == '') {
+    if (currentNum === '' ||
+        previousNum === '' ||
+        currentOperation === '' ||
+        Number.isNaN(currentNum) ||
+        Number.isNaN(previousNum)){
+
         answer = "ENTER TWO NUMBERS AND AN OPERATION"
         condition = "MATH ERROR";
+
     } else {
         answer = operate(currentOperation, previousNum, currentNum);
     };
@@ -140,7 +148,7 @@ equalButton.addEventListener("click", () => {
 });
 
 deleteButton.addEventListener("click", () => {
-    if (answer) {
+    if (answer !== '') {
         return;
     } else { inputDisplay.textContent = inputDisplay.textContent.slice(0, -1);
     };
